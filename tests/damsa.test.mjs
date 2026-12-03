@@ -22,6 +22,8 @@ test('Damsa exposes eight complete source-language dictionaries',()=>{
  for(const lang of languages){assert.deepEqual(Object.keys(dictionary[lang]).sort(),keys,lang);for(const key of keys)assert.ok(dictionary[lang][key].trim(),`${lang}.${key}`);}
  const used=[...html.matchAll(/data-i18n(?:-aria-label)?="([^"]+)"/g)].map(m=>m[1]);for(const key of used)assert.ok(key in dictionary.id,key);
  assert.deepEqual([...html.matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]),languages);
+	 assert.match(html,/<html lang="es" dir="ltr">/);assert.match(html,/<option value="es" selected>Español<\/option>/);
+	 assert.match(html,/<span data-i18n="download">Descargar e instalar<\/span>/);assert.match(html,/damsa\.js\?v=20261204/);
 });
 
 function run({query='',languages:preferred=['en-US'],saved,blocked=false,slug='fixture'}={}){
@@ -38,11 +40,11 @@ function run({query='',languages:preferred=['en-US'],saved,blocked=false,slug='f
  return {root,textNode,ariaNode,selector,change(value){selector.value=value;events.change.forEach(fn=>fn());},location,key:()=>storedKey,saved:()=>saved};
 }
 
-test('Damsa language resolution uses URL, project storage, browser preference, then Indonesian',()=>{
+test('Damsa language resolution uses URL, project storage, browser preference, then Spanish',()=>{
  for(const lang of languages){const f=run({query:'?lang='+lang});assert.equal(f.root.lang,lang);assert.equal(f.textNode.textContent,dictionary[lang].download);}
  assert.equal(run({query:'?lang=de-DE',saved:'es',languages:['fr']}).root.lang,'de');
  assert.equal(run({saved:'hi-IN',languages:['ja']}).root.lang,'hi');
- assert.equal(run({languages:['xx','fr-FR']}).root.lang,'fr');assert.equal(run({languages:['xx']}).root.lang,'id');
+ assert.equal(run({languages:['xx','fr-FR']}).root.lang,'fr');assert.equal(run({languages:['xx']}).root.lang,'es');
  for(const tag of ['zh','zh-TW','zh-HK','zh-Hant'])assert.equal(run({languages:[tag]}).root.lang,'zh-TW',tag);
  assert.equal(run({blocked:true,languages:['es-MX']}).root.lang,'es');assert.notEqual(run({slug:'one'}).key(),run({slug:'two'}).key());
 });

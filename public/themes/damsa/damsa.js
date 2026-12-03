@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const dictionary=window.DAMSA_I18N||{},fallback='id',selector=document.getElementById('languageSelect');
+  const dictionary=window.DAMSA_I18N||{},fallback='es',selector=document.getElementById('languageSelect');
   const storageKey='hub:damsa:language:'+((window.HUB_PAGE&&window.HUB_PAGE.slug)||location.pathname);
   let currentLanguage=fallback;
   function normalize(value){
