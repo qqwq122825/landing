@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const dictionary=window.DAMSA_I18N||{},fallback='es',selector=document.getElementById('languageSelect');
-  const storageKey='hub:damsa:language:'+((window.HUB_PAGE&&window.HUB_PAGE.slug)||location.pathname);
+  const storageKey='hub:damsa:language:v2:'+((window.HUB_PAGE&&window.HUB_PAGE.slug)||location.pathname);
   let currentLanguage=fallback;
   function normalize(value){
     const raw=String(value||'').trim().toLowerCase().replace('_','-');
@@ -14,7 +14,6 @@
     const raw=new URLSearchParams(location.search).get('lang');
     if(raw!==null)return normalize(raw)||fallback;
     const saved=normalize(safeGet());if(saved)return saved;
-    for(const value of (navigator.languages||[navigator.language])){const code=normalize(value);if(code)return code;}
     return fallback;
   }
   const translate=key=>(dictionary[currentLanguage]&&dictionary[currentLanguage][key])||(dictionary[fallback]&&dictionary[fallback][key])||key;
