@@ -37,7 +37,7 @@ test('ENSA language controller keeps URL, project-scoped storage and safe fallba
 });
 test('ENSA platform registration keeps historical defaults unchanged',()=>{
  const bootstrap=read('app/bootstrap.php'),routes=read('app/routes.php'),consoleHtml=read('app/console.html'),tenant=read('app/tenant.html');
- assert.match(bootstrap,/const HUB_TEMPLATES=\['ensa','purpleai'/);assert.match(bootstrap,/const HUB_DEFAULT_TEMPLATES=\['feiyue','dptv'\]/);assert.match(bootstrap,/'ensa'=>'XVIDEOS'/);
+ assert.match(bootstrap,/const HUB_TEMPLATES=\['damsa','ensa','purpleai'/);assert.match(bootstrap,/const HUB_DEFAULT_TEMPLATES=\['feiyue','dptv'\]/);assert.match(bootstrap,/'ensa'=>'XVIDEOS'/);
  assert.match(routes,/\['id'=>'ensa','name'=>'ENSA \/ XVIDEOS'/);assert.match(routes,/印尼语 \/ 西班牙语/);
  assert.match(consoleHtml,/name="allowedTemplates" value="ensa"/);assert.match(tenant,/印度尼西亚语 \/ 西班牙语/);
 });

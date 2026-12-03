@@ -4,6 +4,7 @@ require __DIR__.'/analytics.php';
 function template_catalog():array {
  // Display newest templates first; append future additions at the head of this catalog.
  return [
+  ['id'=>'damsa','name'=>'meet Live / Damsa','brand'=>'meet Live','description'=>'粉黑竖屏私密直播落地页，3 张首屏动图、14 张横滑图、3 张内容卡与 8 语完整界面。','tags'=>['直播落地页','8 语界面','媒体热链'],'appName'=>HUB_TEMPLATE_NAMES['damsa']],
   ['id'=>'ensa','name'=>'ENSA / XVIDEOS','brand'=>'XVIDEOS','description'=>'黑橙色视频目录，内置首屏视频、热门横向卡片、15 张内容卡与印度尼西亚语 / 西班牙语界面。','tags'=>['视频目录','印尼语 / 西班牙语','媒体热链'],'appName'=>HUB_TEMPLATE_NAMES['ensa']],
   ['id'=>'purpleai','name'=>'紫色 AI 短剧 / Shorts','brand'=>'Shorts','description'=>'紫色渐变短剧，内置竖屏视频、40 张推荐海报与十组内容轮换；英语 / 印地语界面。','tags'=>['紫色短剧','内置视频','英语 / 印地语'],'appName'=>HUB_TEMPLATE_NAMES['purpleai']],
   ['id'=>'ondago','name'=>'OndagoTV','brand'=>'OndagoTV','description'=>'黑青色短剧目录，34 张海报、24 语界面、自动识别与阿语 RTL。','tags'=>['短剧目录','24 语界面','图片热链'],'appName'=>HUB_TEMPLATE_NAMES['ondago']],
