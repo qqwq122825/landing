@@ -14,6 +14,7 @@
     const raw=new URLSearchParams(location.search).get('lang');
     if(raw!==null)return normalize(raw)||fallback;
     const saved=normalize(safeGet());if(saved)return saved;
+    for(const value of (navigator.languages||[navigator.language])){const code=normalize(value);if(code)return code;}
     return fallback;
   }
   const translate=key=>(dictionary[currentLanguage]&&dictionary[currentLanguage][key])||(dictionary[fallback]&&dictionary[fallback][key])||key;
